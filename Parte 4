@@ -1,0 +1,27 @@
+#include <stdio.h>
+
+#define PI 3.1414592
+
+double volumeCilindro(double altura, double raio) {
+    double volume;
+
+    volume = PI * raio * raio * altura;
+
+    return volume;
+}
+
+int main() {
+    double altura, raio, resultado;
+
+    printf("Digite a altura do cilindro: ");
+    scanf("%lf", &altura);
+
+    printf("Digite o raio do cilindro: ");
+    scanf("%lf", &raio);
+
+    resultado = volumeCilindro(altura, raio);
+
+    printf("Volume do cilindro: %.2lf\n", resultado);
+
+    return 0;
+}
