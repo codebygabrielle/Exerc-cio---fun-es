@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+double converterTemperatura(double fahrenheit) {
+    double celsius;
+
+    celsius = (fahrenheit - 32.0) * (5.0 / 9.0);
+
+    return celsius;
+}
+
+int main() {
+    double fahrenheit, resultado;
+
+    printf("Digite a temperatura em Fahrenheit: ");
+    scanf("%lf", &fahrenheit);
+
+    resultado = converterTemperatura(fahrenheit);
+
+    printf("Temperatura em Celsius: %.2lf\n", resultado);
+
+    return 0;
+}
