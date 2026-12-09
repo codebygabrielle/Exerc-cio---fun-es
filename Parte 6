@@ -1,0 +1,89 @@
+#include <stdio.h>
+
+// Funcao que apresenta as opcoes de pagamento
+int escolherOpcao() {
+    int opcao;
+
+    printf("\n===== OPCOES DE PAGAMENTO =====\n");
+    printf("1 - A vista (10%% de desconto)\n");
+    printf("2 - Em duas vezes (sem juros)\n");
+    printf("3 a 10 - Parcelamento com 3%% de juros ao mes\n");
+
+    printf("Escolha a opcao desejada: ");
+    scanf("%d", &opcao);
+
+    return opcao;
+}
+
+// Funcao para pagamento a vista
+void pagamentoVista(double total) {
+    double valorFinal;
+
+    valorFinal = total - (total * 0.10);
+
+    printf("\nPagamento a vista!\n");
+    printf("Valor com desconto: R$ %.2lf\n", valorFinal);
+}
+
+// Funcao para pagamento em duas vezes
+void pagamentoDuasVezes(double total) {
+
+    double parcela;
+
+    parcela = total / 2;
+
+    printf("\nPagamento em duas vezes!\n");
+    printf("Valor de cada parcela: R$ %.2lf\n", parcela);
+    printf("Valor total: R$ %.2lf\n", total);
+}
+
+// Funcao para pagamento parcelado com juros
+void pagamentoParcelado(double total, int parcelas) {
+
+    double valorFinal;
+    double valorParcela;
+
+    valorFinal = total * (1 + (0.03 * parcelas));
+
+    valorParcela = valorFinal / parcelas;
+
+    printf("\nPagamento em %d vezes!\n", parcelas);
+    printf("Valor total com juros: R$ %.2lf\n", valorFinal);
+    printf("Valor de cada parcela: R$ %.2lf\n", valorParcela);
+}
+
+// Programa principal
+int main() {
+
+    double total;
+    int opcao;
+
+    printf("Digite o valor total da compra: R$ ");
+    scanf("%lf", &total);
+
+    opcao = escolherOpcao();
+
+    if (opcao == 1) {
+
+        pagamentoVista(total);
+
+    } else if (opcao == 2) {
+
+        pagamentoDuasVezes(total);
+
+    } else if (opcao >= 3 && opcao <= 10) {
+
+        if (total > 100) {
+            pagamentoParcelado(total, opcao);
+        } else {
+            printf("\nParcelamento indisponivel para compras de ate R$ 100,00.\n");
+        }
+
+    } else {
+
+        printf("\nOpcao invalida!\n");
+
+    }
+
+    return 0;
+}
